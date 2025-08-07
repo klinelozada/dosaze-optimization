@@ -366,7 +366,6 @@
 
 
 <body
-
   class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if request.path == '/challenge' %} template-challange{% endif %}"
   data-transitions="{{ settings.animate_page_transitions }}"
   data-button_style="{{ settings.button_style }}"
@@ -497,17 +496,28 @@
   <script src="https://navidium-static-assets.s3.amazonaws.com/navidium-widgets/extension/navidium-extension-checker.js"></script>
   <!-- navidium script end -->
 
-  <!-- Slick Slider || start || load on: All Pages || updated on Mar 7, 2023 -->
+  <!-- Slick Slider || start || load on: All Pages || updated on Aug 7, 2025 -->
   <script src="https://kit.fontawesome.com/417a48f62c.js" crossorigin="anonymous" async></script>
   {{ 'jquery-1.11.0.min.js' | asset_url | script_tag }}
   {{ 'slick.min.js' | asset_url | script_tag }}
   {{ 'jquery.marquee.min.js' | asset_url | script_tag }}
+  
   <script>
-
     $(function() {
+      const BREAKPOINTS = {
+        tablet: 768,
+        mobile: 520
+      };
 
-      // Product: Product Slider
-      $('.product-single--slick-slider').slick({
+      const DEFAULT_SETTINGS = {
+        arrows: true,
+        dots: true,
+        slidesToShow: 1,
+        infinite: true
+      };
+
+      const sliderConfigs = {
+        '.product-single--slick-slider': {
           slidesToShow: 1,
           slidesToScroll: 1,
           autoplay: true,
@@ -515,34 +525,22 @@
           arrows: false,
           dots: false,
           pauseOnHover: false,
-          responsive: [{
-              breakpoint: 768,
-              settings: {
-                  slidesToShow: 1,
-                  arrows: false
-              }
-          }, {
-              breakpoint: 520,
-              settings: {
-                  slidesToShow: 1,
-                  arrows: false
-              }
-          }]
-      }).on('setPosition', function (event, slick) {
-        slick.$slides.css('height', slick.$slideTrack.height() + 'px');
-      });
-    
-      $('.testimonial-slick-slider').slick({
-        arrows: true,
-        dots: true,
-        slidesToShow: 1,
-        infinite: true,
-        adaptiveHeight: true, // This is the key property for dynamic height
-        autoplay: false
-      });
+          responsive: [
+            { breakpoint: BREAKPOINTS.tablet, settings: { slidesToShow: 1, arrows: false } },
+            { breakpoint: BREAKPOINTS.mobile, settings: { slidesToShow: 1, arrows: false } }
+          ]
+        },
 
-      // Product: Logo Slider
-      $('.dz-logo-slider').slick({
+        '.testimonial-slick-slider': {
+          arrows: true,
+          dots: true,
+          slidesToShow: 1,
+          infinite: true,
+          adaptiveHeight: true,
+          autoplay: false
+        },
+
+        '.dz-logo-slider': {
           slidesToShow: 5,
           slidesToScroll: 1,
           autoplay: true,
@@ -550,21 +548,13 @@
           arrows: true,
           dots: false,
           pauseOnHover: false,
-          responsive: [{
-              breakpoint: 768,
-              settings: {
-                  slidesToShow: 3
-              }
-          }, {
-              breakpoint: 520,
-              settings: {
-                  slidesToShow: 2
-              }
-          }]
-      });
+          responsive: [
+            { breakpoint: BREAKPOINTS.tablet, settings: { slidesToShow: 3 } },
+            { breakpoint: BREAKPOINTS.mobile, settings: { slidesToShow: 2 } }
+          ]
+        },
 
-      // Product: Video Slider
-      $('.dz-video-slider').slick({
+        '.dz-video-slider': {
           slidesToShow: 3,
           slidesToScroll: 1,
           autoplay: false,
@@ -572,73 +562,13 @@
           arrows: true,
           dots: false,
           pauseOnHover: true,
-          responsive: [{
-              breakpoint: 768,
-              settings: {
-                  slidesToShow: 1
-              }
-          }, {
-              breakpoint: 520,
-              settings: {
-                  slidesToShow: 1
-              }
-          }]
-      });
+          responsive: [
+            { breakpoint: BREAKPOINTS.tablet, settings: { slidesToShow: 1 } },
+            { breakpoint: BREAKPOINTS.mobile, settings: { slidesToShow: 1 } }
+          ]
+        },
 
-      // Global: Ajax Cart Slider
-      async function plugSliderCart() {
-
-        setTimeout(function () {
-          console.log('plugSliderCart===>');
-
-          $('.mini-testimonial-slick-slider').slick({
-              arrows: true,
-              dots: true,
-              slidesToShow: 1,
-              infinite: true,
-              autoplay: true,
-              autoplaySpeed: 1500
-          });
-
-          $('.mini-testimonial-slick-slider').removeClass('hidden-slider');
-
-        }, 2000);
-      }
-      plugSliderCart();
-
-      $('.add-to-cart').click(function(){
-          plugSliderCart();
-      });
-
-      async function plugSliderCartPage() {
-        $('.testimonial-slick-section').fadeOut('fast');
-
-        setTimeout(function () {
-          $('.testimonial-slick-slider').slick({
-              arrows: true,
-              dots: true,
-              slidesToShow: 1,
-              infinite: true
-          });
-        }, 2000);
-
-        setTimeout(function () {
-          $('.testimonial-slick-section').fadeIn('fast');
-        }, 4000);
-
-      }
-
-      $(document).on('click', '.js-qty__adjust', function() {
-        $('.mini-testimonial-slick-slider').addClass('hidden-slider');
-        setTimeout(function () {
-          plugSliderCart();
-        }, 1000); // Adjust the delay as needed
-      });
-
-
-      // ===== Landing Page | 5 - 11 - 2023 | Logo Slider & LP Marquee =====
-
-      $('.lp-logo-slider').slick({
+        '.lp-logo-slider': {
           slidesToShow: 5,
           slidesToScroll: 1,
           autoplay: true,
@@ -646,32 +576,115 @@
           arrows: false,
           dots: true,
           pauseOnHover: false,
-          responsive: [{
-              breakpoint: 768,
-              settings: {
-                  slidesToShow: 3
-              }
-          }, {
-              breakpoint: 520,
-              settings: {
-                  slidesToShow: 1
-              }
-          }]
+          responsive: [
+            { breakpoint: BREAKPOINTS.tablet, settings: { slidesToShow: 3 } },
+            { breakpoint: BREAKPOINTS.mobile, settings: { slidesToShow: 1 } }
+          ]
+        }
+      };
+
+      Object.entries(sliderConfigs).forEach(([selector, config]) => {
+        const $element = $(selector);
+        if ($element.length) {
+          try {
+            $element.slick(config);
+            
+            if (selector === '.product-single--slick-slider') {
+              $element.on('setPosition', function(event, slick) {
+                slick.$slides.css('height', slick.$slideTrack.height() + 'px');
+              });
+            }
+          } catch (error) {
+            console.warn(`Failed to initialize slider: ${selector}`, error);
+          }
+        }
       });
 
-      $('.marquee-section').marquee({
-          direction: 'left',
-          duration: 15000,
-          gap: 50,
-          delayBeforeStart: 0,
-          duplicated: true,
-          startVisible: true,
-          pauseOnHover:true
+      const CART_SLIDER_DELAY = 2000;
+      const CART_SLIDER_CONFIG = {
+        arrows: true,
+        dots: true,
+        slidesToShow: 1,
+        infinite: true,
+        autoplay: true,
+        autoplaySpeed: 1500
+      };
+
+      function initializeCartSlider() {
+        setTimeout(function() {
+          const $slider = $('.mini-testimonial-slick-slider');
+          
+          if ($slider.length && !$slider.hasClass('slick-initialized')) {
+            try {
+              console.log('plugSliderCart===>');
+              $slider.slick(CART_SLIDER_CONFIG);
+              $slider.removeClass('hidden-slider');
+            } catch (error) {
+              console.warn('Failed to initialize cart slider', error);
+            }
+          }
+        }, CART_SLIDER_DELAY);
+      }
+
+      initializeCartSlider();
+
+      $('.add-to-cart').click(function() {
+        initializeCartSlider();
       });
 
+      function reinitializeCartPageSlider() {
+        $('.testimonial-slick-section').fadeOut('fast');
+
+        setTimeout(function() {
+          const $slider = $('.testimonial-slick-slider');
+          if ($slider.length) {
+            try {
+              if ($slider.hasClass('slick-initialized')) {
+                $slider.slick('unslick');
+              }
+              $slider.slick({
+                arrows: true,
+                dots: true,
+                slidesToShow: 1,
+                infinite: true
+              });
+            } catch (error) {
+              console.warn('Failed to reinitialize cart page slider', error);
+            }
+          }
+        }, 2000);
+
+        setTimeout(function() {
+          $('.testimonial-slick-section').fadeIn('fast');
+        }, 4000);
+      }
+
+      $(document).on('click', '.js-qty__adjust', function() {
+        $('.mini-testimonial-slick-slider').addClass('hidden-slider');
+        setTimeout(function() {
+          initializeCartSlider();
+        }, 1000);
+      });
+
+      const $marquee = $('.marquee-section');
+      if ($marquee.length) {
+        try {
+          $marquee.marquee({
+            direction: 'left',
+            duration: 15000,
+            gap: 50,
+            delayBeforeStart: 0,
+            duplicated: true,
+            startVisible: true,
+            pauseOnHover: true
+          });
+        } catch (error) {
+          console.warn('Failed to initialize marquee', error);
+        }
+      }
     });
-
   </script>
+  <!-- Slick Slider || end || load on: All Pages || updated on Aug 7, 2025 -->
 
   <!-- Add to Cart - Price & Twitter Pixel - Add To Cart || start || load on: product-page-and-cart-only || updated on Mar 7, 2023 -->
   {% if template contains "product" or template contains 'cart' %}
